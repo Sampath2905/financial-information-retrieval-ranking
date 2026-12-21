@@ -1,0 +1,15 @@
+beir
+numpy
+pandas
+scikit-learn
+rank-bm25
+sentence-transformers
+lightgbm
+torch
+nltk
+scipy
+matplotlib
+seaborn
+streamlit
+ir-measures
+tqdm
