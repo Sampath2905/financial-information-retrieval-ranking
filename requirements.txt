@@ -13,3 +13,4 @@ seaborn
 streamlit
 ir-measures
 tqdm
+rank-bm25

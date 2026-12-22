@@ -2,6 +2,11 @@
 import sys
 from pathlib import Path
 from collections import defaultdict
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download("stopwords", quiet=True)
+STOP_WORDS = set(stopwords.words("english"))
 
 # Add src directory to Python path
 SRC_DIR = Path(__file__).resolve().parents[1]
