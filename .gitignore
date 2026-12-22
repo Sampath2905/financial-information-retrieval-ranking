@@ -228,3 +228,7 @@ dataset/processed/
 
 # Python virtual environment
 .venv/
+
+models/embeddings/
+models/trained/
+logs/

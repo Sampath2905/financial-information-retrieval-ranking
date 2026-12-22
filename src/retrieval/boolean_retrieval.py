@@ -57,7 +57,8 @@ class BooleanRetrieval:
         if mode not in ["AND", "OR"]:
             raise ValueError("Mode must be AND or OR.")
 
-        terms = list(dict.fromkeys(query.lower().split()))
+        tokens = preprocess_queries({"q": query})["q"]["tokens"]
+        terms = list(dict.fromkeys(t for t in tokens if t not in STOP_WORDS))
 
         if not terms:
             return []
@@ -112,19 +113,12 @@ if __name__ == "__main__":
 
     print("Query ID:", query_id)
     print("Original Query:", query_text)
-    print("Search Terms:", query_terms)
 
     # AND search
-    and_results = boolean_model.search(
-        " ".join(query_terms),
-        mode="AND"
-    )
+    and_results = boolean_model.search(query_text, mode="AND")
 
     # OR search
-    or_results = boolean_model.search(
-        " ".join(query_terms),
-        mode="OR"
-    )
+    or_results = boolean_model.search(query_text, mode="OR")
 
     print("\n========== AND RESULTS ==========")
     print("Matching documents:", len(and_results))

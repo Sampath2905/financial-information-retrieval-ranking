@@ -20,7 +20,8 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 
 out = Path("dataset/processed")
 out.mkdir(parents=True, exist_ok=True)
-cache = out / "corpus_minilm.npy"
+cache = Path("models/embeddings/corpus_minilm.npy")
+cache.parent.mkdir(parents=True, exist_ok=True)
 
 if cache.exists():
     doc_emb = np.load(cache)
