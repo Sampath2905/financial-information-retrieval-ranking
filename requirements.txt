@@ -10,7 +10,10 @@ nltk
 scipy
 matplotlib
 seaborn
-streamlit
+gradio>=6
 ir-measures
 tqdm
-rank-bm25
+gradio
+plotly
+
+plotly
